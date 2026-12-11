@@ -1,16 +1,8 @@
 'use client';
 
-import { Star } from 'lucide-react';
-import { NotOnWebsiteYet } from '@/components/account/NotOnWebsiteYet';
+import { RedirectTo } from '@/components/account/RedirectTo';
 
-export default function ProReviewsPage() {
-  return (
-    <NotOnWebsiteYet
-      title="Reviews"
-      titleUr="ریویوز"
-      description="Reviews from your customers and your replies. It will be available in the PakFix mobile app."
-      descriptionUr="آپ کے کسٹمرز کے ریویوز اور آپ کے جوابات۔ یہ پاک فکس موبائل ایپ میں دستیاب ہو گا۔"
-      icon={<Star className="h-5 w-5" />}
-    />
-  );
+/** Reviews and the track record show on the professional's profile. */
+export default function Page() {
+  return <RedirectTo href="/pro/profile" />;
 }
