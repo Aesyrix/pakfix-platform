@@ -199,7 +199,8 @@ class BookingResource extends JsonResource
             $amount = (int) $charge->amount_minor;
             $percent = (float) $charge->rate;
             $status = isset($entries[ProLedgerEntry::REVERSAL]) ? 'reversed' : 'owed';
-        } elseif (in_array($this->status, [BookingStatus::Cancelled, BookingStatus::Refunded], true)) {
+        } elseif (in_array($this->status, [BookingStatus::Cancelled, BookingStatus::Refunded, BookingStatus::CustomerConfirmed], true)) {
+            // Confirmed with no charge: a job finished before the Wallet existed.
             return null;
         } else {
             $percent = app(WalletSettings::class)->percent();

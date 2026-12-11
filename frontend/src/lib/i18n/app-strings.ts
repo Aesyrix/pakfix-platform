@@ -420,7 +420,7 @@ export const APP_STRINGS_EN = {
   "ratingCount": "{rating} ({count})",
   "recAboutCustomer": "About this customer",
   "recCancelled": "{n} cancelled",
-  "recJobsDone": "{n} jobs done",
+  "recJobsDone": "{n, plural, =1{1 job done} other{{n} jobs done}}",
   "recLowRated": "Low rating",
   "recNew": "New on PakFix",
   "recNoRating": "No ratings yet",

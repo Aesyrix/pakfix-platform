@@ -79,10 +79,13 @@ export default function ProWalletPage() {
             </Badge>
           ) : null}
           <p className="text-sm text-ink-500">{t('walRule', { percent: percentText(w.commission_percent) })}</p>
-          <ButtonLink href="/pro/wallet/pay" size="lg" block>
-            <Wallet className="h-5 w-5" aria-hidden="true" />
-            {t('walPayNow')}
-          </ButtonLink>
+          {/* Only when something is left to pay: no paying in advance. */}
+          {w.owed.minor - w.waiting_check.minor > 0 ? (
+            <ButtonLink href="/pro/wallet/pay" size="lg" block>
+              <Wallet className="h-5 w-5" aria-hidden="true" />
+              {t('walPayNow')}
+            </ButtonLink>
+          ) : null}
         </CardBody>
       </Card>
 
