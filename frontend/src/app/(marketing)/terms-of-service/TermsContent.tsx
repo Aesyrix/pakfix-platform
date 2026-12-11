@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { LegalPage, Ph } from '@/components/marketing/legal/LegalPage';
+import { COMPANY, LegalPage } from '@/components/marketing/legal/LegalPage';
 
 /** Text: "PakFix Legal Pages" draft, 13 November 2026, section 1. Awaiting legal approval. */
 export function TermsContent() {
@@ -9,7 +9,7 @@ export function TermsContent() {
     <LegalPage title="Terms of Service" titleUr="سروس کی شرائط">
       <h2>1. Who we are and what these terms cover</h2>
       <p>
-        PakFix is operated by <Ph>Company legal name</Ph>, <Ph>Registered office address</Ph>, <Ph>SECP / NTN number</Ph>{' '}
+        PakFix is operated by {COMPANY.name}, {COMPANY.address}, registration no. {COMPANY.registration}{' '}
         (&ldquo;PakFix&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;). These terms apply when you use the PakFix website (pakfix.pk) or the
         PakFix app for Android or iOS (together, the &ldquo;Service&rdquo;).
       </p>
@@ -217,8 +217,8 @@ export function TermsContent() {
 
       <h2>15. Contact</h2>
       <p>
-        Email <a href="mailto:support@pakfix.pk">support@pakfix.pk</a> · Phone <Ph>Support phone</Ph> · Post: <Ph>Company legal name</Ph>,{' '}
-        <Ph>Registered office address</Ph>
+        Email <a href="mailto:support@pakfix.pk">support@pakfix.pk</a> · Phone <a href={COMPANY.phoneHref}>{COMPANY.phone}</a> · Post: {COMPANY.name},{' '}
+        {COMPANY.address}
       </p>
     </LegalPage>
   );
