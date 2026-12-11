@@ -1,7 +1,7 @@
 'use client';
 
 import { create } from 'zustand';
-import { ApiError, setToken } from '@/lib/api/client';
+import { ApiError, api, setToken } from '@/lib/api/client';
 import { authApi, type LoginInput, type RegisterInput } from '@/lib/api/endpoints';
 import type { User } from '@/lib/api/types';
 
@@ -107,3 +107,17 @@ export const useAuthStore = create<AuthState>((set, get) => ({
    */
   can: (permission) => get().user?.permissions?.includes(permission) ?? false,
 }));
+
+// A language switch while signed in is saved to the account, as in the app,
+// so push alerts and emails arrive in the chosen language.
+if (typeof window !== 'undefined') {
+  window.addEventListener('pakfix:locale', (event) => {
+    const next = (event as CustomEvent<string>).detail;
+    const user = useAuthStore.getState().user;
+    if (!user || user.locale === next) return;
+    api
+      .patch<User>('auth/me', { locale: next })
+      .then((updated) => useAuthStore.getState().setUser(updated))
+      .catch(() => undefined);
+  });
+}

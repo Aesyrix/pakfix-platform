@@ -1,16 +1,19 @@
 'use client';
 
-import { Wallet } from 'lucide-react';
-import { NotOnWebsiteYet } from '@/components/account/NotOnWebsiteYet';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { Container } from '@/components/ui/Container';
+import { SkeletonCard } from '@/components/ui/Skeleton';
 
-export default function ProEarningsPage() {
+/** The old "Earnings" address: customers pay pros in cash; PakFix's commission lives in the Wallet. */
+export default function EarningsRedirect() {
+  const router = useRouter();
+  useEffect(() => {
+    router.replace('/pro/wallet');
+  }, [router]);
   return (
-    <NotOnWebsiteYet
-      title="Earnings"
-      titleUr="کمائی"
-      description="Your earnings will appear here once real payouts are running."
-      descriptionUr="اصل ادائیگیاں شروع ہونے پر آپ کی کمائی یہاں نظر آئے گی۔"
-      icon={<Wallet className="h-5 w-5" />}
-    />
+    <Container className="py-6">
+      <SkeletonCard />
+    </Container>
   );
 }

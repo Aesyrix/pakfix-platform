@@ -1,16 +1,8 @@
 'use client';
 
-import { Star } from 'lucide-react';
-import { NotOnWebsiteYet } from '@/components/account/NotOnWebsiteYet';
+import { RedirectTo } from '@/components/account/RedirectTo';
 
-export default function SavedPage() {
-  return (
-    <NotOnWebsiteYet
-      title="Saved"
-      titleUr="محفوظ شدہ"
-      description="Saving professionals is not available yet."
-      descriptionUr="پروفیشنلز محفوظ کرنا ابھی دستیاب نہیں۔"
-      icon={<Star className="h-5 w-5" />}
-    />
-  );
+/** Not offered; back to Home. */
+export default function Page() {
+  return <RedirectTo href="/dashboard" />;
 }
