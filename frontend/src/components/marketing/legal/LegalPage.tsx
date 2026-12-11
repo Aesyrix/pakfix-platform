@@ -7,12 +7,21 @@ import { Container } from '@/components/ui/Container';
 import { useLocale, useT } from '@/components/i18n/LocaleProvider';
 
 /**
- * The legal pages come from "PakFix Legal Pages" (draft of 13 November 2026),
- * which must be approved by a lawyer before it is published. While this is
- * true every legal page shows a draft banner. Set it to false only once the
- * lawyer has approved the text and every [placeholder] has been filled in.
+ * While true, every legal page shows a "Draft for legal review" banner.
+ * Company details were filled in and the pages published on 12 December 2026.
  */
-export const LEGAL_DRAFT = true;
+export const LEGAL_DRAFT = false;
+
+/** The company behind PakFix, as shown on the legal pages. */
+export const COMPANY = {
+  name: 'Aesyrix Private Limited',
+  address:
+    'Plaza 20, 2nd Floor, Food Street, Spring North Bahria, Phase 7, Bahria Town Intellectual Village, Rawalpindi, Pakistan',
+  registration: 'I105700',
+  phone: '0333 4376673',
+  phoneHref: 'tel:+923334376673',
+  effective: '12 December 2026',
+} as const;
 
 /** A value still to be filled in before publishing, e.g. <Ph>Company legal name</Ph>. */
 export function Ph({ children }: { children: ReactNode }) {
@@ -48,7 +57,7 @@ export function LegalPage({
         subtitle={
           effective ? (
             <span dir="ltr" lang="en">
-              Effective <Ph>Effective date</Ph>
+              Effective {COMPANY.effective}
             </span>
           ) : undefined
         }

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { LegalPage, Ph } from '@/components/marketing/legal/LegalPage';
+import { COMPANY, LegalPage } from '@/components/marketing/legal/LegalPage';
 
 /** Text: "PakFix Legal Pages" draft, 13 November 2026, section 2. Awaiting legal approval. */
 const COLLECTED: [string, string, string][] = [
@@ -29,7 +29,7 @@ export function PrivacyContent() {
     <LegalPage title="Privacy Policy" titleUr="رازداری پالیسی">
       <h2>1. Who is responsible</h2>
       <p>
-        <Ph>Company legal name</Ph>, <Ph>Registered office address</Ph> (&ldquo;PakFix&rdquo;) is responsible for the personal data
+        {COMPANY.name}, {COMPANY.address} (&ldquo;PakFix&rdquo;) is responsible for the personal data
         described here. It covers the PakFix website (pakfix.pk) and the PakFix app for Android and iOS. Questions:{' '}
         <a href="mailto:support@pakfix.pk">support@pakfix.pk</a>.
       </p>
@@ -164,8 +164,8 @@ export function PrivacyContent() {
 
       <h2>13. Contact</h2>
       <p>
-        Email <a href="mailto:support@pakfix.pk">support@pakfix.pk</a> · Phone <Ph>Support phone</Ph> · Post: <Ph>Company legal name</Ph>,{' '}
-        <Ph>Registered office address</Ph>
+        Email <a href="mailto:support@pakfix.pk">support@pakfix.pk</a> · Phone <a href={COMPANY.phoneHref}>{COMPANY.phone}</a> · Post: {COMPANY.name},{' '}
+        {COMPANY.address}
       </p>
     </LegalPage>
   );
