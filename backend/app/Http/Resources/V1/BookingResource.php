@@ -7,9 +7,11 @@ namespace App\Http\Resources\V1;
 use App\Enums\BookingStatus;
 use App\Enums\QuoteStatus;
 use App\Models\Booking;
+use App\Models\ProLedgerEntry;
 use App\Services\Marketplace\BookingFlow;
 use App\Services\Marketplace\JobCompletion;
 use App\Services\Marketplace\TrackRecord;
+use App\Services\Wallet\WalletSettings;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Storage;
@@ -171,11 +173,44 @@ class BookingResource extends JsonResource
                     fn () => strtok((string) $this->customer->name, ' ') ?: null
                 ),
                 'customer_record' => $this->whenLoaded('customer', fn () => app(TrackRecord::class)->forCustomer($this->customer)),
+                // PakFix's share of this job: owed once the job is confirmed (Wallet).
+                'commission' => $this->commissionForPro(),
                 // The pro's own rating of this customer, once given.
                 'customer_rating' => $this->relationLoaded('customerRating') && $this->customerRating !== null
                     ? ['rating' => $this->customerRating->rating]
                     : null,
             ]),
+        ];
+    }
+
+    /**
+     * PakFix's share of this job, for the professional: owed once the job is
+     * confirmed (status "owed"), expected until then ("when_done"), taken
+     * off again if the job was refunded ("reversed"). None on a cancelled job.
+     *
+     * @return array{percent: float, amount: array{minor: int, display: string}, status: string}|null
+     */
+    private function commissionForPro(): ?array
+    {
+        $entries = ProLedgerEntry::where('booking_id', $this->id)->get()->keyBy('type');
+        $charge = $entries[ProLedgerEntry::COMMISSION] ?? null;
+
+        if ($charge !== null) {
+            $amount = (int) $charge->amount_minor;
+            $percent = (float) $charge->rate;
+            $status = isset($entries[ProLedgerEntry::REVERSAL]) ? 'reversed' : 'owed';
+        } elseif (in_array($this->status, [BookingStatus::Cancelled, BookingStatus::Refunded], true)) {
+            return null;
+        } else {
+            $percent = app(WalletSettings::class)->percent();
+            $amount = (int) round((int) $this->total_minor * $percent / 100);
+            $status = 'when_done';
+        }
+
+        return [
+            'percent' => $percent,
+            'amount' => ['minor' => $amount, 'display' => 'Rs '.number_format($amount / 100)],
+            'status' => $status,
         ];
     }
 }

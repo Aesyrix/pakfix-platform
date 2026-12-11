@@ -7,6 +7,7 @@ namespace App\Services\Notifications;
 use App\Enums\BookingStatus;
 use App\Models\Booking;
 use App\Models\BookingMessage;
+use App\Models\CommissionPayment;
 use App\Models\DeviceToken;
 use App\Models\InboxNotification;
 use App\Models\Quote;
@@ -49,6 +50,9 @@ class Notifier
     public const VERIFICATION = 'verification';
 
     public const REVIEW = 'review';
+
+    /** Commission: the limit was reached, or a reported payment was checked. */
+    public const WALLET = 'wallet';
 
     public function __construct(
         private readonly Fcm $fcm,
@@ -103,6 +107,36 @@ class Notifier
                 'en' => ['New offer: '.$price, "{$name} sent you an offer. Compare and choose."],
                 'ur' => ['نئی آفر: '.$price, "{$name} نے آپ کو آفر بھیجی ہے۔ موازنہ کر کے منتخب کریں۔"],
             ], ['route' => "/requests/{$request->uuid}"]);
+        });
+    }
+
+    /** What a professional owes reached the limit: no new jobs until they pay. */
+    public function commissionLimitReached(TechnicianProfile $profile, int $owedMinor): void
+    {
+        $this->later(function () use ($profile, $owedMinor): void {
+            $amount = 'Rs '.number_format($owedMinor / 100);
+            $this->push($profile->user()->first(), self::WALLET, [
+                'en' => ['Pay your PakFix commission', "You owe {$amount}. Pay it in Wallet to keep receiving new jobs."],
+                'ur' => ['پاک فکس کمیشن ادا کریں', "آپ کے ذمے {$amount} ہیں۔ نئے کام ملتے رہنے کے لیے والیٹ میں ادائیگی کریں۔"],
+            ], ['route' => '/pro/wallet']);
+        });
+    }
+
+    /** PakFix checked a commission payment the professional reported. */
+    public function commissionPaymentChecked(CommissionPayment $payment): void
+    {
+        $this->later(function () use ($payment): void {
+            $amount = 'Rs '.number_format($payment->amount_minor / 100);
+            $text = $payment->status === CommissionPayment::APPROVED
+                ? [
+                    'en' => ['Payment received', "Your commission payment of {$amount} has been added to your Wallet."],
+                    'ur' => ['ادائیگی موصول', "آپ کی {$amount} کی کمیشن ادائیگی والیٹ میں شامل ہو گئی۔"],
+                ]
+                : [
+                    'en' => ['Payment not confirmed', "We could not confirm your payment of {$amount}. Open Wallet to see why."],
+                    'ur' => ['ادائیگی کی تصدیق نہیں ہوئی', "ہم آپ کی {$amount} کی ادائیگی کی تصدیق نہیں کر سکے۔ وجہ دیکھنے کے لیے والیٹ کھولیں۔"],
+                ];
+            $this->push($payment->technicianProfile()->first()?->user()->first(), self::WALLET, $text, ['route' => '/pro/wallet']);
         });
     }
 

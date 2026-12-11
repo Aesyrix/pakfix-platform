@@ -15,6 +15,7 @@ use App\Models\ServiceCategory;
 use App\Models\TechnicianProfile;
 use App\Models\User;
 use App\Services\Notifications\Notifier;
+use App\Services\Wallet\ProWallet;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -111,6 +112,11 @@ class Bidding
             throw ValidationException::withMessages([
                 'quote' => 'Your account has too many strikes to send offers. Contact PakFix support.',
             ]);
+        }
+
+        $wallet = app(ProWallet::class);
+        if ($wallet->isBlocked($profile)) {
+            throw ValidationException::withMessages(['quote' => $wallet->blockedMessage($profile)]);
         }
 
         if (! $this->matcher->canBid($profile, $request)) {

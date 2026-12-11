@@ -16,6 +16,8 @@ use App\Models\TechnicianProfile;
 use App\Services\Marketplace\Bidding;
 use App\Services\Marketplace\RequestMatcher;
 use App\Services\Marketplace\TrackRecord;
+use App\Services\Wallet\ProWallet;
+use App\Services\Wallet\WalletSettings;
 use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -36,7 +38,10 @@ class ProRequestController extends Controller
     public function nearby(Request $request): JsonResponse
     {
         $profile = $this->profile($request);
-        $requests = $this->matcher->nearby($profile);
+        $wallet = app(ProWallet::class);
+        // Commission owed reached the limit: no new jobs until it is paid.
+        $blocked = $wallet->isBlocked($profile);
+        $requests = $blocked ? collect() : $this->matcher->nearby($profile);
         $this->attachMyQuotes($profile, $requests->all());
 
         // Each customer's track record, with a few grouped queries for the whole list.
@@ -45,6 +50,10 @@ class ProRequestController extends Controller
 
         return ApiResponse::success(JobRequestResource::collection($requests), meta: [
             'radius_km' => $this->matcher->radiusFor($profile),
+            'commission_blocked' => $blocked,
+            // PakFix's share of a job's total, shown when the pro prices an offer.
+            'commission_percent' => app(WalletSettings::class)->percent(),
+            'commission_message' => $blocked ? $wallet->blockedMessage($profile) : null,
         ]);
     }
 
@@ -55,6 +64,10 @@ class ProRequestController extends Controller
         $jobRequest = QuoteRequest::where('uuid', $uuid)->with(['category', 'city', 'area', 'customer', 'booking'])->firstOrFail();
 
         $hasQuoted = $jobRequest->quotes()->where('technician_profile_id', $profile->id)->exists();
+        $wallet = app(ProWallet::class);
+        if (! $hasQuoted && $wallet->isBlocked($profile)) {
+            abort(403, $wallet->blockedMessage($profile));
+        }
         if (! $hasQuoted && ! $this->matcher->canBid($profile, $jobRequest)) {
             abort(404, 'That request is not available.');
         }

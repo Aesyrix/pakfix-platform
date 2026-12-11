@@ -49,6 +49,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
     // -----------------------------------------------------------------
 
     Route::get('bootstrap', [ContentController::class, 'bootstrap'])->name('bootstrap');
+    // PakFix's JazzCash payment QR, shown in pros' Wallet (public: it is a printed poster).
+    Route::get('wallet/qr', [Marketplace\ProWalletController::class, 'qr'])->name('wallet.qr');
 
     Route::prefix('content')->name('content.')->group(function (): void {
         Route::get('blocks', [ContentController::class, 'blocks'])->name('blocks');
@@ -216,6 +218,9 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::patch('work-location', [Marketplace\ProProfileController::class, 'updateWorkLocation'])->middleware('throttle:30,1,work-location')->name('work-location.update');
             Route::post('verification/documents', [Marketplace\ProProfileController::class, 'upload'])->middleware('throttle:20,1')->name('verification.upload');
             Route::post('verification/submit', [Marketplace\ProProfileController::class, 'submit'])->middleware('throttle:10,1')->name('verification.submit');
+            // Commission owed to PakFix, and the payments the pro reports.
+            Route::get('wallet', [Marketplace\ProWalletController::class, 'show'])->name('wallet.show');
+            Route::post('wallet/payments', [Marketplace\ProWalletController::class, 'pay'])->middleware('throttle:10,60,wallet-pay')->name('wallet.pay');
         });
 
         Route::prefix('pro')->name('pro.')->group(function (): void {
@@ -299,6 +304,16 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::middleware('permission:settings.manage')->group(function (): void {
             Route::get('settings', [Admin\SettingController::class, 'index'])->name('settings.index');
             Route::patch('settings', [Admin\SettingController::class, 'update'])->name('settings.update');
+
+            // Wallet: check commission payments, who owes what, rate, limit and payment details.
+            Route::get('wallet/payments', [Admin\WalletController::class, 'payments'])->name('wallet.payments');
+            Route::get('wallet/payments/{uuid}/screenshot', [Admin\WalletController::class, 'screenshot'])->name('wallet.screenshot');
+            Route::post('wallet/payments/{uuid}/approve', [Admin\WalletController::class, 'approve'])->name('wallet.approve');
+            Route::post('wallet/payments/{uuid}/reject', [Admin\WalletController::class, 'reject'])->name('wallet.reject');
+            Route::get('wallet/balances', [Admin\WalletController::class, 'balances'])->name('wallet.balances');
+            Route::get('wallet/settings', [Admin\WalletController::class, 'settings'])->name('wallet.settings');
+            Route::patch('wallet/settings', [Admin\WalletController::class, 'updateSettings'])->name('wallet.settings.update');
+            Route::post('wallet/settings/qr', [Admin\WalletController::class, 'uploadQr'])->name('wallet.qr.upload');
         });
 
         Route::middleware('permission:messages.moderate')->group(function (): void {

@@ -12,6 +12,7 @@ use App\Models\Quote;
 use App\Models\TechnicianProfile;
 use App\Models\User;
 use App\Services\Notifications\Notifier;
+use App\Services\Wallet\ProWallet;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -335,6 +336,9 @@ class BookingFlow
             TechnicianProfile::whereKey($booking->technician_profile_id)->increment('completed_jobs_count');
         }
 
+        // PakFix's commission on the job joins what the professional owes (once per job).
+        app(ProWallet::class)->charge($booking);
+
         return $booking;
     }
 
@@ -427,6 +431,11 @@ class BookingFlow
             $booking->{$stamp} = now();
         }
         $booking->save();
+
+        // A refunded job: its commission comes off what the professional owes.
+        if ($to === BookingStatus::Refunded) {
+            app(ProWallet::class)->reverse($booking);
+        }
 
         $booking->statusHistory()->create([
             'from_status' => $from->value,
