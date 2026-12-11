@@ -222,7 +222,7 @@ export function SiteHeader() {
                 <ButtonLink
                   href="/register"
                   size="sm"
-                  className="bg-brand-solid text-white px-3.5 py-1.5 text-xs font-semibold rounded-full shadow-sm shadow-brand-500/25"
+                  className="bg-brand-solid text-white px-3.5 py-1.5 text-xs font-semibold rounded-full shadow-sm shadow-brand-500/25 whitespace-nowrap shrink-0"
                 >
                   {t('Get Started', 'شروع کریں')}
                 </ButtonLink>
