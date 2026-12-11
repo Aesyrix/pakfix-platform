@@ -123,10 +123,20 @@ export function TermsContent() {
           PakFix can confirm you were at the job.
         </li>
         <li>
-          <strong>Commission.</strong> Joining PakFix is free at launch. From <Ph>Commission start date</Ph> PakFix will charge a commission
-          of <Ph>Commission rate</Ph> (between 5% and 10%) of the agreed price of each completed job. Because customers pay you in cash, the
-          commission is added to your PakFix balance and settled daily. We will tell you at least 30 days before the commission starts or
-          changes. If you do not pay your balance, you may stop receiving new jobs until it is paid.
+          <strong>Commission.</strong> Joining PakFix is free. For each job the customer confirms as done, you owe PakFix a commission of
+          25% of the job&apos;s total agreed price (visit fee, labour and materials). Because the customer pays you in cash, the commission
+          is added to what you owe in your Wallet, where each job&apos;s commission is listed. No commission is owed on a job that is
+          cancelled, and commission on a job that is later refunded is removed. We will tell you at least 30 days before the rate changes.
+        </li>
+        <li>
+          <strong>Paying the commission.</strong> Pay it to PakFix&apos;s JazzCash account shown in your Wallet (by QR or account number),
+          then report the payment in the Wallet with your payment ID, the amount, the JazzCash transaction ID and a screenshot of the
+          payment. Our team checks it against the account statement, usually within 24 hours, and then takes it off what you owe; if we
+          cannot find it, we tell you why. PakFix does not hold money for you and nothing is paid in advance.
+        </li>
+        <li>
+          <strong>Commission limit.</strong> When you owe Rs 1,000 or more, you will not receive new jobs or be able to send offers until
+          you pay. Jobs you have already been booked for are not affected. The limit is shown in your Wallet and may change with notice.
         </li>
         <li>
           <strong>Taxes and permits.</strong> You are responsible for your own taxes, permits and any licence your trade needs.
@@ -177,6 +187,7 @@ export function TermsContent() {
           PakFix may suspend or close an account that breaks these terms, puts others at risk, or uses false identity documents. Suspension
           signs you out everywhere and closes your open requests or offers. Booked jobs are reviewed one by one.
         </li>
+        <li>Commission you owe stays owed if your account is suspended or deleted.</li>
       </ul>
 
       <h2>12. Our liability</h2>

@@ -80,8 +80,10 @@ export function RefundContent() {
 
       <h2>7. Fees paid to PakFix</h2>
       <p>
-        Customers pay PakFix nothing. Professionals&apos; commission, when it starts, is described in the{' '}
-        <Link href="/terms-of-service">Terms of Service</Link>, section 7.
+        Customers pay PakFix nothing. Professionals owe PakFix a 25% commission on each job the customer confirms as done, paid by
+        JazzCash from their Wallet, as described in the <Link href="/terms-of-service">Terms of Service</Link>, section 7. No commission
+        is owed on a cancelled job, and the commission on a job that is refunded after a dispute is removed from what the professional
+        owes.
       </p>
 
       <h2>8. Contact</h2>

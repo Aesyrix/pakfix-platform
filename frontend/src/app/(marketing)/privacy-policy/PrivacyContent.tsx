@@ -16,7 +16,9 @@ const COLLECTED: [string, string, string][] = [
   ['Precise location at "arrived" and "done", and when setting a base location', 'Professionals only, with permission', 'To confirm they were at the job and to measure distance to jobs'],
   ['Where a professional works today: their current location (when they tap "Use my current location", or each time they open Jobs if they turn on "Update automatically") or a city they choose', 'Professionals only, with permission', 'To send them jobs near where they are working that day. Never shown to customers; replaced each time and cleared when they go back to their base'],
   ['The job\'s place, set by moving a pin on the map (your device\'s location is used only to start the map there, if you allow it)', 'Customers', 'To show the job to professionals who are actually nearby, and to fill in the address'],
-  ['Device push token and app language and theme settings', 'App users', 'To send notifications about your jobs and show the app your way'],
+  ['Commission records: each job\'s commission, what is owed, and payments reported (amount, JazzCash transaction ID, a screenshot of the payment, when it was checked and by whom)', 'Professionals only', 'To show what is owed in the Wallet, check payments against PakFix\'s JazzCash statement, and pause new jobs at the commission limit'],
+  ['Track record: jobs completed, cancellations and average rating on PakFix', 'Customers and professionals', 'To help each side decide whether to work with the other'],
+  ['Device push token, app language and theme, and which push alerts you turned off', 'App users', 'To send notifications about your jobs, in your language, and show the app your way'],
   ['Text you type into PakFix AI', 'Anyone who uses it', 'To suggest causes, safety steps and the right service'],
   ['Messages sent through the contact form', 'Anyone who writes to us', 'To answer you'],
   ['Basic technical logs (IP address, time, pages or API calls, errors)', 'Everyone', 'To keep the Service secure and fix faults'],
@@ -54,7 +56,9 @@ export function PrivacyContent() {
         </table>
       </div>
       <p>
-        We do not collect payment card or bank details. We do not use advertising trackers, sell personal data or use it for advertising.
+        We do not collect payment card or bank details, and PakFix takes no payments from customers. A payment screenshot a professional
+        uploads may show their JazzCash or bank account name and number; it is used only to check that payment. We do not use advertising
+        trackers, sell personal data or use it for advertising.
       </p>
 
       <h2>3. Location</h2>
@@ -67,11 +71,12 @@ export function PrivacyContent() {
       <h2>4. What other people can see</h2>
       <ul>
         <li>
-          <strong>Professionals see</strong> a customer&apos;s first name, job description and area before booking, and the full address
-          only after the customer accepts their offer.
+          <strong>Professionals see</strong> a customer&apos;s first name, job description, area and PakFix track record (jobs completed,
+          cancellations, rating) before booking, and the full address only after the customer accepts their offer.
         </li>
         <li>
-          <strong>Customers see</strong> a professional&apos;s name, photo, services, verification status, ratings and reviews.
+          <strong>Customers see</strong> a professional&apos;s name, photo, services, verification status, track record (jobs completed,
+          cancellations), ratings and reviews.
         </li>
         <li>Phone numbers and email addresses are never shown to the other person.</li>
         <li>Reviews are public on PakFix.</li>
@@ -114,6 +119,10 @@ export function PrivacyContent() {
       <ul>
         <li>Account details: while your account exists.</li>
         <li>CNIC photos and selfies: while your professional account exists; deleted when you delete your account.</li>
+        <li>
+          Commission records and payment screenshots: kept as financial records for as long as the law requires, also after an account is
+          deleted. Screenshots are stored privately and opened only by authorised staff.
+        </li>
         <li>
           Job records, offers, reviews and chat: kept after a job ends, because both people and our records rely on them. If you delete your
           account they stay without your name, shown as &ldquo;Deleted user&rdquo;.
