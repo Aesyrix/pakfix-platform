@@ -115,7 +115,7 @@ export function SiteHeader() {
         {/* Emerald hairline along the bottom edge */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-brand-500/40 to-transparent" />
         <Container size="wide">
-          <div className="flex h-[74px] items-center justify-between gap-4">
+          <div className="flex h-[74px] items-center justify-between gap-2 min-[360px]:gap-4">
             {/* LEFT: PakFix Brand Logo */}
             <Link
               href="/"
@@ -217,24 +217,25 @@ export function SiteHeader() {
             </div>
 
             {/* MOBILE HAMBURGER BUTTON */}
-            <div className="flex items-center gap-2 xl:hidden">
+            <div className="flex items-center gap-1 min-[400px]:gap-2 xl:hidden">
               {!user && (
                 <ButtonLink
                   href="/register"
                   size="sm"
-                  className="bg-brand-solid text-white px-3.5 py-1.5 text-xs font-semibold rounded-full shadow-sm shadow-brand-500/25 whitespace-nowrap shrink-0"
+                  className="bg-brand-solid text-white px-3.5 max-[359px]:px-2.5 py-1.5 text-xs font-semibold rounded-full shadow-sm shadow-brand-500/25 whitespace-nowrap shrink-0"
                 >
                   {t('Get Started', 'شروع کریں')}
                 </ButtonLink>
               )}
 
-              <ModeToggle />
+              {/* Below 400px wide it lives in the menu, so the bar fits on one line. */}
+              <ModeToggle className="max-[399px]:hidden" />
               <LocaleToggle className="sm:hidden" />
 
               <button
                 type="button"
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="p-2 rounded-xl text-ink-900 hover:bg-surface-muted cursor-pointer"
+                className="p-1 min-[360px]:p-1.5 min-[400px]:p-2 rounded-xl text-ink-900 hover:bg-surface-muted cursor-pointer"
                 aria-label={mobileOpen ? t('Close menu', 'مینو بند کریں') : t('Open menu', 'مینو کھولیں')}
               >                {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
               </button>
@@ -265,6 +266,11 @@ export function SiteHeader() {
                   ) : null}
                 </Link>
               ))}
+
+              <div className="flex items-center justify-between rounded-xl px-4 py-2 min-[400px]:hidden">
+                <span className="text-base font-medium text-ink-900">{t('Appearance', 'ظاہری شکل')}</span>
+                <ModeToggle />
+              </div>
 
               <div className="pt-4 border-t border-line flex flex-col gap-2.5">
                 {user ? (
