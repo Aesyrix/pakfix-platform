@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ChevronRight, ShieldBan } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
+import { AlertSettingsCard, ChangePasswordCard, EditProfileCard } from '@/components/account/AccountSettings';
 import { LocaleToggle } from '@/components/i18n/LocaleToggle';
 import { useLocale } from '@/components/i18n/LocaleProvider';
 import { formatWhen } from '@/components/jobs/JobParts';
@@ -43,6 +44,10 @@ export function SettingsPanel() {
           </div>
         </CardBody>
       </Card>
+
+      <EditProfileCard />
+      <ChangePasswordCard />
+      <AlertSettingsCard />
 
       <BlockedPeople />
 

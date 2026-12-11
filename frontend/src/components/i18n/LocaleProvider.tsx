@@ -88,6 +88,8 @@ function setLocale(next: Locale): void {
     // Storage unavailable; the switch still works for this page view.
   }
   listeners.forEach((listener) => listener());
+  // The account remembers it too, so alerts arrive in this language (stores/auth).
+  window.dispatchEvent(new CustomEvent('pakfix:locale', { detail: next }));
 }
 
 interface LocaleContextValue {
