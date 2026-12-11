@@ -2,12 +2,10 @@
 
 declare(strict_types=1);
 
-use App\Http\Controllers\Api\V1\Admin;
 use App\Http\Controllers\Api\V1\AccountController;
+use App\Http\Controllers\Api\V1\AccountSettingsController;
+use App\Http\Controllers\Api\V1\Admin;
 use App\Http\Controllers\Api\V1\AuthController;
-use App\Http\Controllers\Api\V1\NotificationController;
-use App\Http\Controllers\Api\V1\PushTokenController;
-use App\Services\Notifications\Fcm;
 use App\Http\Controllers\Api\V1\BlogController;
 use App\Http\Controllers\Api\V1\ContactController;
 use App\Http\Controllers\Api\V1\ContentController;
@@ -15,10 +13,13 @@ use App\Http\Controllers\Api\V1\EmailVerificationController;
 use App\Http\Controllers\Api\V1\LocalPageController;
 use App\Http\Controllers\Api\V1\LocationController;
 use App\Http\Controllers\Api\V1\Marketplace;
+use App\Http\Controllers\Api\V1\NotificationController;
+use App\Http\Controllers\Api\V1\PushTokenController;
 use App\Http\Controllers\Api\V1\SearchController;
 use App\Http\Controllers\Api\V1\ServiceCategoryController;
 use App\Http\Controllers\Api\V1\TechnicianController;
 use App\Http\Controllers\Api\V1\TriageController;
+use App\Services\Notifications\Fcm;
 use App\Support\ApiResponse;
 use Illuminate\Support\Facades\Route;
 
@@ -122,6 +123,9 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
 
         Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
             Route::get('me', [AuthController::class, 'me'])->name('me');
+            // Name, city and language; password; which push alerts arrive.
+            Route::patch('me', [AccountSettingsController::class, 'update'])->middleware('throttle:30,1')->name('me.update');
+            Route::post('password', [AccountSettingsController::class, 'password'])->middleware('throttle:6,1')->name('password.change');
             Route::get('verification-status', [EmailVerificationController::class, 'status'])
                 ->name('verification.status');
             Route::post('verify-email/resend', [EmailVerificationController::class, 'resend'])
@@ -188,6 +192,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         // are on the booking is checked in the service (anyone else: 404).
         // The notifications inbox (same list in the app and on the website).
         Route::get('notifications', [NotificationController::class, 'index'])->name('notifications.index');
+        Route::get('notifications/preferences', [AccountSettingsController::class, 'preferences'])->name('notifications.preferences');
+        Route::patch('notifications/preferences', [AccountSettingsController::class, 'updatePreferences'])->name('notifications.preferences.update');
         Route::get('notifications/unread', [NotificationController::class, 'unread'])->name('notifications.unread');
         Route::post('notifications/read-all', [NotificationController::class, 'readAll'])
             ->middleware('throttle:30,1,notifications')->name('notifications.read-all');
