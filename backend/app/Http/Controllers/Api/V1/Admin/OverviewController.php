@@ -10,6 +10,7 @@ use App\Models\AuditLog;
 use App\Models\BlogPost;
 use App\Models\Booking;
 use App\Models\CmsPage;
+use App\Models\CommissionPayment;
 use App\Models\ContactMessage;
 use App\Models\Dispute;
 use App\Models\Faq;
@@ -56,6 +57,8 @@ class OverviewController extends Controller
                 'unhandled_contact_messages' => ContactMessage::unhandled()->count(),
                 'open_reports' => $user->can('messages.moderate') ? UserReport::query()->unresolved()->count() : 0,
                 'open_disputes' => $user->can('disputes.view.any') ? Dispute::query()->open()->count() : 0,
+                // Commission payments professionals reported, waiting to be checked.
+                'payments_to_check' => $user->can('settings.manage') ? CommissionPayment::where('status', CommissionPayment::PENDING)->count() : 0,
             ],
             // Only people who can read the audit log see who did what.
             'recent_activity' => $user->can('audit.view')

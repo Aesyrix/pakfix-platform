@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Sparkles,
   User,
+  Wallet,
   type LucideIcon,
 } from 'lucide-react';
 import type { UserRole } from '@/lib/api/types';
@@ -102,6 +103,7 @@ export const PRO_NAV: NavSection[] = [
     items: [
       { href: '/pro/schedule', label: 'Availability', labelUr: 'دستیابی', icon: Clock },
       { href: '/pro/verification', label: 'Verification', labelUr: 'تصدیق', icon: ShieldCheck },
+      { href: '/pro/wallet', label: 'Wallet', labelUr: 'والیٹ', icon: Wallet },
     ],
   },
   {

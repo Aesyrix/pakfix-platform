@@ -1,7 +1,7 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { Briefcase, Clock, MapPin } from 'lucide-react';
+import { Briefcase, Clock, MapPin, TriangleAlert, Wallet } from 'lucide-react';
 import Link from 'next/link';
 import { AvailabilityStrip, VerificationNotice } from '@/components/account/ProStatus';
 import { describeJobsRadius, useFollowWorkLocation } from '@/components/account/WorkLocationCard';
@@ -9,6 +9,7 @@ import { CategoryIcon } from '@/components/marketing/CategoryIcon';
 import { OfferStatusBadge, formatTimeLeft } from '@/components/jobs/JobParts';
 import { TrackRecordLine } from '@/components/jobs/TrackRecordLine';
 import { Badge } from '@/components/ui/Badge';
+import { ButtonLink } from '@/components/ui/Button';
 import { Card, CardBody } from '@/components/ui/Card';
 import { Container } from '@/components/ui/Container';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -54,7 +55,26 @@ export default function ProJobsPage() {
               {t('jobsChangePlace')}
             </Link>
           </div>
-          {nearby.data.items.length === 0 ? (
+          {/* Commission owed reached the limit: say so, with the way to pay (like the app). */}
+          {nearby.data.blockedMessage !== null ? (
+            <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-danger-200 bg-danger-50 p-4" role="alert">
+              <p className="flex items-center gap-2 font-semibold text-danger-700">
+                <TriangleAlert className="h-5 w-5" aria-hidden="true" />
+                {t('walBlockedTitle')}
+              </p>
+              <p className="text-ink-800">{nearby.data.blockedMessage}</p>
+              <div className="flex flex-wrap gap-2">
+                <ButtonLink href="/pro/wallet/pay">
+                  <Wallet className="h-4 w-4" aria-hidden="true" />
+                  {t('walPayNow')}
+                </ButtonLink>
+                <ButtonLink href="/pro/wallet" variant="ghost">
+                  {t('walTitle')}
+                </ButtonLink>
+              </div>
+            </div>
+          ) : null}
+          {nearby.data.items.length === 0 && nearby.data.blockedMessage === null ? (
             <EmptyState
               icon={<Briefcase className="h-5 w-5" />}
               title={t('jobsEmptyTitle')}

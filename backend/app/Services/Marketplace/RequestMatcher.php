@@ -6,6 +6,7 @@ namespace App\Services\Marketplace;
 
 use App\Models\QuoteRequest;
 use App\Models\TechnicianProfile;
+use App\Services\Wallet\ProWallet;
 use Illuminate\Support\Collection;
 
 /**
@@ -96,6 +97,10 @@ class RequestMatcher
             return false;
         }
         if (app(Safety::class)->blockedBetween((int) $request->customer_id, (int) $profile->user_id)) {
+            return false;
+        }
+        // Commission owed reached the limit: no new jobs or alerts until it is paid.
+        if (app(ProWallet::class)->isBlocked($profile)) {
             return false;
         }
         // Emergency requests go only to professionals who opted in to them.

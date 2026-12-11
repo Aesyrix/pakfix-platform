@@ -76,6 +76,7 @@ class InboxNotification extends Model
             '#^/requests/([0-9a-f-]{36})$#' => '/dashboard/requests/view?id=$1',
             '#^/bookings/([0-9a-f-]{36})$#' => '/dashboard/bookings/view?id=$1',
             '#^/verification$#' => '/pro/verification',
+            '#^/pro/wallet$#' => '/pro/wallet',
         ];
 
         foreach ($patterns as $pattern => $replacement) {

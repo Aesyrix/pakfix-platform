@@ -423,8 +423,9 @@ class MarketplaceBiddingTest extends TestCase
         $booking = Booking::where('uuid', $response->json('data.booking.id'))->firstOrFail();
         $this->assertSame($chosen->technician_profile_id, $booking->technician_profile_id);
         $this->assertSame('House 12, Street 4, Saddar', $booking->address_line);
-        $this->assertSame(0, (int) $booking->commission_minor, 'Commission is off during the launch period.');
-        $this->assertSame(250000, (int) $booking->technician_payout_minor);
+        // PakFix's commission (25% by default, set in Admin › Wallet).
+        $this->assertSame(62500, (int) $booking->commission_minor);
+        $this->assertSame(187500, (int) $booking->technician_payout_minor);
         $this->assertSame(1, $booking->statusHistory()->count());
 
         $this->assertSame('accepted', $chosen->refresh()->status->value);
