@@ -89,7 +89,8 @@ export function PakFixLogo({ className, showWordmark = true, isDarkBackground = 
           </span>
           <span
             className={cn(
-              'text-xs font-semibold ml-0.5',
+              // Dropped on the smallest phones so the header fits on one line.
+              'text-xs font-semibold ml-0.5 max-[359px]:hidden',
               isDarkBackground ? 'text-ink-300' : 'text-ink-500'
             )}
           >

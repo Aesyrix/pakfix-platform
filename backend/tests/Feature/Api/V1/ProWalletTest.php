@@ -139,6 +139,25 @@ class ProWalletTest extends TestCase
         $this->report(62500, 'jc99887766')->assertUnprocessable()->assertJsonValidationErrors('transaction_id');
     }
 
+    public function test_a_job_confirmed_before_the_wallet_existed_shows_no_commission(): void
+    {
+        $booking = $this->bookedJob(250000);
+        $this->finish($booking);
+        \App\Models\ProLedgerEntry::where('booking_id', $booking->id)->delete();
+
+        $this->assertNull($this->actingAs($this->pro)->getJson("/api/v1/pro/bookings/{$booking->uuid}")->json('data.commission'));
+    }
+
+    public function test_nothing_can_be_reported_when_nothing_is_owed(): void
+    {
+        $this->report(50000, 'JC11112222')->assertUnprocessable()->assertJsonValidationErrors('payment');
+
+        // Owed Rs 625; a report of it is waiting, so nothing more is owed.
+        $this->finish($this->bookedJob(250000));
+        $this->report(62500, 'JC11112222')->assertCreated();
+        $this->report(10000, 'JC33334444')->assertUnprocessable()->assertJsonValidationErrors('payment');
+    }
+
     public function test_a_rejected_payment_keeps_the_balance_and_tells_the_pro_why(): void
     {
         $this->finish($this->bookedJob(250000));

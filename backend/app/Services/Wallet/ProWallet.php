@@ -128,6 +128,14 @@ class ProWallet
         if (CommissionPayment::where('technician_profile_id', $profile->id)->where('status', CommissionPayment::PENDING)->count() >= 3) {
             throw ValidationException::withMessages(['payment' => 'You have 3 payments waiting to be checked. Please wait until PakFix checks them.']);
         }
+        // No prepaying: a payment is only reported against commission owed
+        // and not already covered by payments waiting to be checked.
+        $waiting = (int) CommissionPayment::where('technician_profile_id', $profile->id)
+            ->where('status', CommissionPayment::PENDING)
+            ->sum('amount_minor');
+        if ($this->balance($profile) - $waiting <= 0) {
+            throw ValidationException::withMessages(['payment' => 'You don\'t owe PakFix anything right now.']);
+        }
 
         $path = $screenshot->storeAs(
             'commission-payments/'.$profile->id,
