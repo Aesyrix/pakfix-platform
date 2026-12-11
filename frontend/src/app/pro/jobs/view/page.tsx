@@ -19,6 +19,7 @@ import { Textarea } from '@/components/ui/Input';
 import { SkeletonCard } from '@/components/ui/Skeleton';
 import { useToast } from '@/components/ui/Toast';
 import { proApi, type JobRequest, type Offer } from '@/lib/api/marketplace';
+import { percentText, walletApi } from '@/lib/api/wallet';
 import { useAppText } from '@/lib/i18n/app-text';
 import { cn } from '@/lib/utils/cn';
 
@@ -149,6 +150,7 @@ function OfferDialog({ open, acceptOffer, request: r, onClose }: { open: boolean
     ? (r.customer_offer?.minor ?? 0)
     : (rupeesToMinor(visit) ?? 0) + (rupeesToMinor(labour) ?? 0) + (rupeesToMinor(materials) ?? 0);
   const totalDisplay = `Rs ${Math.round(total / 100).toLocaleString('en-PK')}`;
+  const wallet = useQuery({ queryKey: ['pro-wallet'], queryFn: walletApi.get, staleTime: 60_000, enabled: open });
 
   async function send() {
     if (total <= 0) {
@@ -223,6 +225,15 @@ function OfferDialog({ open, acceptOffer, request: r, onClose }: { open: boolean
           </div>
         </fieldset>
         <Textarea label={t('fieldNotes')} rows={3} maxLength={1000} value={notes} onChange={(e) => setNotes(e.target.value)} />
+        {/* PakFix's share, so the professional prices with open eyes (like the app). */}
+        {wallet.data && wallet.data.commission_percent > 0 && total > 0 ? (
+          <p className="text-sm text-ink-500">
+            {t('walOfferShare', {
+              percent: percentText(wallet.data.commission_percent),
+              amount: `Rs ${Math.round((total * wallet.data.commission_percent) / 100 / 100).toLocaleString('en-PK')}`,
+            })}
+          </p>
+        ) : null}
         {error ? <p role="alert" className="text-sm text-danger-600">{error}</p> : null}
       </div>
     </Dialog>

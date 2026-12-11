@@ -143,6 +143,21 @@ function BookingBody({ booking: b, onUpdate }: { booking: Booking; onUpdate: (b:
       </ButtonLink>
       <AddressCard booking={b} showDirections={b.is_active} />
       <PaymentCard booking={b} />
+      {/* PakFix's share of this job, and where it stands in the Wallet (like the app). */}
+      {b.commission ? (
+        <Link href="/pro/wallet" className="block rounded-2xl border border-line bg-surface p-4 hover:bg-surface-muted">
+          <p className="font-semibold">
+            {t('walJobCommission', { percent: String(b.commission.percent), amount: b.commission.amount.display })}
+          </p>
+          <p className="text-sm text-ink-500">
+            {b.commission.status === 'owed'
+              ? t('walJobCommissionOwed')
+              : b.commission.status === 'reversed'
+                ? t('walJobCommissionReversed')
+                : t('walJobCommissionWhenDone')}
+          </p>
+        </Link>
+      ) : null}
       {b.review ? <ReviewSummary booking={b} pro onDone={onUpdate} /> : null}
       {b.timeline?.length ? <Timeline entries={b.timeline} /> : null}
 

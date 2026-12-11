@@ -203,6 +203,8 @@ export interface Booking {
   customer_record?: TrackRecord | null;
   /** The stars this professional gave the customer, once rated. */
   customer_rating?: { rating: number } | null;
+  /** PakFix's share of the job (professional view): when_done · owed · reversed. */
+  commission?: { percent: number; amount: Money; status: string } | null;
   /** Each status change: who made it and when (loaded on the detail page). */
   timeline?: Array<{ status: string; actor_role: string | null; note: string | null; at: string | null }>;
 }
@@ -318,7 +320,13 @@ export const customerApi = {
 export const proApi = {
   /** Jobs this professional can offer on, and the radius they are matched within. */
   nearby: () =>
-    apiRequest<JobRequest[]>('pro/requests').then((r) => ({ items: r.data, radiusKm: Number(r.meta?.radius_km ?? 20) })),
+    apiRequest<JobRequest[]>('pro/requests').then((r) => ({
+      items: r.data,
+      radiusKm: Number(r.meta?.radius_km ?? 20),
+      // Commission owed reached the limit: no new jobs until paid (Wallet).
+      blockedMessage: r.meta?.commission_blocked ? String(r.meta?.commission_message ?? '') : null,
+      commissionPercent: r.meta?.commission_percent == null ? null : Number(r.meta.commission_percent),
+    })),
   job: (id: string) => api.get<JobRequest>(`pro/requests/${id}`),
   sendOffer: (requestId: string, offer: NewOffer) => api.post<Offer>(`pro/requests/${requestId}/quotes`, offer),
   offers: () => api.get<Offer[]>('pro/quotes', { query: PAGE }),

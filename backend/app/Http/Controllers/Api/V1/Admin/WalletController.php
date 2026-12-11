@@ -50,7 +50,8 @@ class WalletController extends Controller
                 ...ProWallet::presentPayment($p),
                 'pro' => $this->proSummary($p->technicianProfile),
                 'reviewed_by' => $p->reviewer?->name,
-                'screenshot_url' => url("/api/v1/admin/wallet/payments/{$p->uuid}/screenshot"),
+                // Same-origin path, like verification documents: the admin site and the API share a domain.
+                'screenshot_url' => "/api/v1/admin/wallet/payments/{$p->uuid}/screenshot",
             ])->all(),
             'counts' => CommissionPayment::select('status', DB::raw('count(*) as total'))->groupBy('status')->pluck('total', 'status'),
         ]);

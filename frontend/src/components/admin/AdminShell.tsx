@@ -15,6 +15,7 @@ import {
   Settings,
   ShieldCheck,
   Users,
+  Wallet,
   Wrench,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -59,6 +60,7 @@ const LINKS: AdminLink[] = [
   { href: '/admin/verifications', label: 'Verifications', labelUr: 'تصدیق', icon: ShieldCheck, permission: 'verifications' },
   { href: '/admin/reports', label: 'Reports', labelUr: 'شکایات', icon: Flag, permission: 'reports' },
   { href: '/admin/disputes', label: 'Disputes', labelUr: 'تنازعات', icon: Scale, permission: 'disputes' },
+  { href: '/admin/wallet', label: 'Wallet', labelUr: 'والیٹ', icon: Wallet, permission: 'settings' },
   { href: '/admin/inbox', label: 'Contact inbox', labelUr: 'رابطہ ان باکس', icon: Inbox, permission: 'inbox' },
   { href: '/admin/settings', label: 'Settings', labelUr: 'ترتیبات', icon: Settings, permission: 'settings' },
 ];
@@ -77,6 +79,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const pendingPros = overview.data?.marketplace.pending_professionals ?? 0;
   const openReports = overview.data?.inbox.open_reports ?? 0;
   const openDisputes = overview.data?.inbox.open_disputes ?? 0;
+  const paymentsToCheck = overview.data?.inbox.payments_to_check ?? 0;
 
   const visible = LINKS.filter((link) => !link.permission || permissions?.[link.permission]);
 
@@ -139,6 +142,11 @@ export function AdminShell({ children }: { children: ReactNode }) {
                     {link.permission === 'reports' && openReports > 0 ? (
                       <span className="ml-auto rounded-full bg-danger-500 px-1.5 py-0.5 text-[0.6875rem] font-bold text-white">
                         {openReports}
+                      </span>
+                    ) : null}
+                    {link.href === '/admin/wallet' && paymentsToCheck > 0 ? (
+                      <span className="ml-auto rounded-full bg-warn-600 px-1.5 py-0.5 text-[0.6875rem] font-bold text-white">
+                        {paymentsToCheck}
                       </span>
                     ) : null}
                     {link.permission === 'disputes' && openDisputes > 0 ? (

@@ -248,7 +248,7 @@ export interface AdminOverview {
     pending_professionals: number;
     active_bookings?: number;
   };
-  inbox: { unhandled_contact_messages: number; open_reports?: number; open_disputes?: number };
+  inbox: { unhandled_contact_messages: number; open_reports?: number; open_disputes?: number; payments_to_check?: number };
   recent_activity: Array<{ action: string; description: string | null; actor: string | null; created_at: string | null }>;
   permissions: {
     content: boolean;
