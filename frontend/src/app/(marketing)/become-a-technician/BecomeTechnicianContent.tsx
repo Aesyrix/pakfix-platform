@@ -47,8 +47,8 @@ export function BecomeTechnicianContent() {
       icon: DollarSign,
       title: { en: 'Transparent Earnings', ur: 'شفاف آمدنی' },
       desc: {
-        en: 'Send your own offer for each job, with your visit fee, labour and materials. Joining is free at launch; later a small commission on completed jobs will apply, and you will be told before it starts.',
-        ur: 'ہر کام کے لیے اپنی آفر بھیجیں، وزٹ فیس، مزدوری اور سامان کے ساتھ۔ آغاز پر شامل ہونا مفت ہے؛ بعد میں مکمل کاموں پر معمولی کمیشن لاگو ہوگا، اور شروع ہونے سے پہلے آپ کو بتا دیا جائے گا۔',
+        en: 'Send your own offer for each job, with your visit fee, labour and materials. Joining is free. The customer pays you in cash; you pay PakFix 25% of each confirmed job by JazzCash from your Wallet, which shows every job’s share.',
+        ur: 'ہر کام کے لیے اپنی آفر بھیجیں، وزٹ فیس، مزدوری اور سامان کے ساتھ۔ شامل ہونا مفت ہے۔ گاہک آپ کو نقد ادائیگی کرتا ہے؛ آپ ہر مکمل کام کا 25٪ پاک فکس کو اپنے والیٹ سے جاز کیش کے ذریعے ادا کرتے ہیں، جہاں ہر کام کا حصہ نظر آتا ہے۔',
       },
     },
     {

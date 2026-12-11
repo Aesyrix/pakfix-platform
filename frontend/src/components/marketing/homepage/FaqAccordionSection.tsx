@@ -76,6 +76,12 @@ export function FaqAccordionSection() {
       a: 'Skilled technicians and registered service companies can click "Become a Pro" to complete onboarding and start receiving job requests.',
       aur: 'ہنرمند ٹیکنیشنز اور رجسٹرڈ سروس کمپنیاں "پرو بنیں" پر کلک کر کے آن بورڈنگ مکمل کر سکتی ہیں اور جاب درخواستیں وصول کرنا شروع کر سکتی ہیں۔',
     },
+    {
+      q: 'What does PakFix charge professionals?',
+      qur: 'پاک فکس پروفیشنلز سے کیا لیتا ہے؟',
+      a: 'Joining is free. For each job the customer confirms as done, the professional owes PakFix 25% of the job’s total. The Wallet shows each job’s share and the total; pay it by JazzCash (QR or account number) and report it with the transaction ID and a screenshot. At Rs 1,000 owed, new jobs pause until it is paid. Customers pay PakFix nothing.',
+      aur: 'شامل ہونا مفت ہے۔ گاہک جس کام کو مکمل تسلیم کرے، اس کی کل رقم کا 25٪ پروفیشنل پاک فکس کو ادا کرتا ہے۔ والیٹ میں ہر کام کا حصہ اور کل رقم نظر آتی ہے؛ جاز کیش (QR یا اکاؤنٹ نمبر) سے ادا کریں اور ٹرانزیکشن آئی ڈی اور اسکرین شاٹ کے ساتھ رپورٹ کریں۔ 1,000 روپے واجب ہونے پر ادائیگی تک نئے کام رک جاتے ہیں۔ گاہک پاک فکس کو کچھ ادا نہیں کرتے۔',
+    },
   ];
 
   return (
